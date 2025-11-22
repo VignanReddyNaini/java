@@ -1,0 +1,277 @@
+let promise =new Promise((resolve,reject)=>{
+    let sucess=true;
+    if(sucess){
+        resolve("promise is resolve");
+    }else{
+        reject("promise is reject");
+    }
+});
+promise.then((message)=>{
+    console.log(message);
+}).catch((message)=>{
+    console.log(message);
+})
+
+
+// Function that returns a promise
+function getData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve("Data received successfully!");
+        }, 2000); // 2 seconds delay
+    });
+}
+
+// Async function using await
+async function fetchData() {
+    console.log("Fetching data...");
+
+    // Wait for promise to resolve
+    let result = await getData();
+
+    console.log(result);
+}
+
+fetchData();
+
+function greet(name,callback){
+    console.log("hello!" +name);
+    callback();
+}
+function endM(){
+    console.log("wellcome!");
+}
+greet("nani",endM);
+
+const multiply = (a, b) => a * b;
+console.log("Arrow Function:", multiply(4, 5));
+
+week-8
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Example</title>
+</head>
+<body>
+    <h1>Welcome to the website!</h1>
+
+    {% if user_language %}
+        <p>Your preferred language is: {{ user_language }}</p>
+    {% else %}
+        <p>Your language preference is not set.</p>
+    {% endif %}
+
+    <p><a href="/set_language/en">Set language to English</a></p>
+    <p><a href="/set_language/es">Set language to Spanish</a></p>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set Language</title>
+</head>
+<body>
+    <h2>Language set successfully!</h2>
+    <p><a href="/">Go back to the home page</a></p>
+</body>
+</html>
+from flask import Flask ,request, render_template,make_response
+app=Flask(_name_)
+@app.route('/')
+def index():
+     user_language=request.cookies.get('user_language')
+     return render_template('index.html',user_language=user_language)
+@app.route('/set_language/<language>')
+def set_language(language):
+     response=make_response(render_template('set_language.html'))
+     response.set_cookie('user_language',language)
+     return response
+if _name=='main_':
+    app.run(debug=True)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FBS - Home</title>
+   <!-- Bootstrap CSS --> 
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" 
+rel="stylesheet"> 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FBS - Best Online eBooks</h1>
+  </header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html">Register</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+  <main>
+    <h2>Welcome to FBS eBooks</h2>
+    <p>Shop smart and save up to <b>90%</b> this season!</p>
+  </main>
+  <footer>© 2024 FBS eBooks</footer>
+  <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FBS - Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>FBS - Register</h1></header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html">Register</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+  <main>
+    <h3>Registration Form</h3>
+    <form>
+      <input type="text" placeholder="Name" required><br><br>
+      <input type="password" placeholder="Password" required><br><br>
+      <input type="email" placeholder="Email" required><br><br>
+      <input type="text" placeholder="Phone" required><br><br>
+      <textarea placeholder="Address"></textarea><br><br>
+      <input type="submit" value="Submit">
+    </form>
+  </main>
+  <footer>© 2024 FBS eBooks</footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FBS - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>FBS - Login</h1></header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html">Register</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+  <main>
+    <h3>Login</h3>
+    <form>
+      <label>Username: <input type="text" name="user"></label><br><br>
+      <label>Password: <input type="password" name="pass"></label><br><br>
+      <input type="submit" value="Submit">
+    </form>
+  </main>
+  <footer>© 2024 FBS eBooks</footer>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FBS - Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>FBS - Cart</h1></header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="registration.html">Register</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+  <main>
+    <h3>Your Cart</h3>
+    <table>
+      <tr><th>Book</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+      <tr><td>Java Programming</td><td>₹2300</td><td>2</td><td>4600</td></tr>
+      <tr><td>Web Tech</td><td>₹3000</td><td>1</td><td>₹3000</td></tr>
+      <tr><td colspan="3">Total</td><td>₹7600</td></tr>
+    </table>
+  </main>
+  <footer>© 2024 FBS eBooks</footer>
+</body>
+</html>
+week 4:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h2>Temperature Forecast (New York)</h2>
+    <canvas id="chart" width="400" height="200"></canvas>
+    <script>
+        fetch("https://api.openweathermap.org/data/2.5/forecast?q=New York&units=metric&appid=09688f1c7f0a3814e76c9b090a6ed075")
+        .then(response => response.json())
+        .then(data => {
+            const labels = data.list.slice(0, 5).map(entry => entry.dt_txt);
+            const temps = data.list.slice(0, 5).map(entry => entry.main.temp);
+            new Chart(document.getElementById('chart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: temps,
+                        borderColor: 'blue',
+                    }]
+                },
+            });
+        })
+        .catch(err => console.error("Error fetching weather data:", err));
+    </script>
+</body>
+</html>
+WEEK-3:
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration</title>
+<script>
+function validate(){
+ let f=document.f1, u=f.username.value, p=f.password.value, e=f.email.value, ph=f.phno.value, a=f.address.value;
+ if(u==""||u.length<8) return alert("Enter username (min 8)"),f.username.focus();
+ if(p==""||p.length<6) return alert("Enter password (min 6)"),f.password.focus();
+ if(e==""||!e.includes("@")) return alert("Enter valid email"),f.email.focus();
+ if(ph==""||isNaN(ph)||ph.length!=10) return alert("Enter valid phone"),f.phno.focus();
+ if(![...f.gen].some(r=>r.checked)) return alert("Select gender");
+ if(![...f.lang].some(c=>c.checked)) return alert("Select language");
+ if(a=="") return alert("Enter address"),f.address.focus();
+ alert("Registration Successful");
+}
+</script>
+</head>
+<body>
+<center>
+<h3>Registration Form</h3>
+<form name="f1">
+<table>
+<tr><td>Username*</td><td><input name="username"></td></tr>
+<tr><td>Password*</td><td><input type="password" name="password"></td></tr>
+<tr><td>Email*</td><td><input name="email"></td></tr>
+<tr><td>Phone*</td><td><input name="phno"></td></tr>
+<tr><td>Gender*</td><td><input type="radio" name="gen" value="M">Male <input type="radio" name="gen" value="F">Female</td></tr>
+<tr><td>Language*</td><td>
+<input type="checkbox" name="lang" value="E">Eng 
+<input type="checkbox" name="lang" value="T">Tel 
+<input type="checkbox" name="lang" value="H">Hin
+</td></tr>
+<tr><td>Address*</td><td><textarea name="address"></textarea></td></tr>
+<tr><td></td><td><input type="button" value="Submit" onclick="validate()">
+<input type="reset"></td></tr>
+</table>
+</form>
+</center>
+</body>
+</html>
